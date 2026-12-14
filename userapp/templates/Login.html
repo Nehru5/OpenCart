@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCart | Login</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background: linear-gradient(
+                135deg,
+                #090d25,
+                #251b50,
+                #511c60
+            );
+
+            background-size: 300% 300%;
+            animation: gradientMove 10s ease infinite;
+            overflow: hidden;
+        }
+
+        /* Animated gradient */
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Background circles */
+
+        .circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: float 7s infinite alternate ease-in-out;
+        }
+
+        .circle-one {
+            width: 250px;
+            height: 250px;
+            background: #ff416c;
+            top: 5%;
+            left: 8%;
+        }
+
+        .circle-two {
+            width: 300px;
+            height: 300px;
+            background: #693cff;
+            bottom: 2%;
+            right: 8%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            to {
+                transform: translate(60px, -50px);
+            }
+        }
+
+        /* Login container */
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 45px 40px;
+
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 25px;
+
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+
+            animation: appear 1s ease;
+            transition: 0.4s;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .login-container:hover {
+            box-shadow: 0 30px 75px rgba(0,0,0,0.5);
+        }
+
+        /* Logo */
+
+        .logo {
+            text-align: center;
+            font-size: 34px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .logo span {
+            color: #ff416c;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c9c5df;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        /* Input fields */
+
+        .input-group {
+            margin-bottom: 22px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #eeeaff;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 17px;
+
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+
+            border-radius: 12px;
+            outline: none;
+
+            color: white;
+            font-size: 13px;
+
+            transition: 0.4s;
+        }
+
+        .input-group input::placeholder {
+            color: #b7b1d0;
+        }
+
+        .input-group input:focus {
+            border-color: #ff416c;
+            background: rgba(255,255,255,0.15);
+
+            box-shadow: 0 0 18px rgba(255,65,108,0.4);
+
+            transform: translateY(-3px);
+        }
+
+        /* Login button */
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.4s;
+
+            box-shadow: 0 8px 25px rgba(255,65,108,0.3);
+        }
+
+        button:hover {
+            transform: translateY(-5px) scale(1.03);
+
+            box-shadow: 0 12px 35px rgba(255,65,108,0.55);
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        /* Signup link */
+
+        .signup-text {
+            text-align: center;
+            color: #c9c5df;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .signup-text a {
+            color: #ff668a;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .signup-text a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 500px) {
+            .login-container {
+                padding: 35px 23px;
+            }
+
+            .logo {
+                font-size: 29px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Background animation -->
+
+    <div class="circle circle-one"></div>
+    <div class="circle circle-two"></div>
+
+    <!-- Login card -->
+
+    <div class="login-container">
+
+        <div class="logo">
+            <span>O</span>pen<span>C</span>art.
+        </div>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to continue your shopping journey.
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    placeholder="Enter Username"
+                    required
+                    name="username"
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    placeholder="Enter Password"
+                    required
+                    name="password"
+                >
+
+            </div>
+
+            <button type="submit">
+                Login Now →
+            </button>
+
+        </form>
+
+        <p class="signup-text">
+            Don't have an account?
+            <a href="{% url 'signup_link' %}">Create Account</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCart | Create Account</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #090d25, #251b50, #511c60);
+            background-size: 300% 300%;
+            animation: gradient 10s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animated background circles */
+
+        .circle {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0.5;
+            animation: float 7s infinite alternate ease-in-out;
+            z-index: -1;
+        }
+
+        .circle-one {
+            width: 220px;
+            height: 220px;
+            background: #ff416c;
+            top: 5%;
+            left: 8%;
+        }
+
+        .circle-two {
+            width: 280px;
+            height: 280px;
+            background: #693cff;
+            bottom: 3%;
+            right: 7%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            to {
+                transform: translate(50px, -50px);
+            }
+        }
+
+        /* Signup card */
+
+        .signup-container {
+            width: 100%;
+            max-width: 460px;
+            padding: 40px;
+            border-radius: 25px;
+
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,0.25);
+
+            box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+
+            animation: appear 1s ease;
+            transition: 0.4s;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .signup-container:hover {
+            box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+        }
+
+        /* Logo */
+
+        .logo {
+            text-align: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .logo span {
+            color: #ff416c;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c9c5df;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        /* Form */
+
+        .input-group {
+            margin-bottom: 17px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #eeeaff;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 12px;
+            outline: none;
+
+            color: white;
+            font-size: 13px;
+
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+
+            transition: 0.4s;
+        }
+
+        .input-group input::placeholder {
+            color: #b7b1d0;
+        }
+
+        .input-group input:focus {
+            border-color: #ff416c;
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 15px rgba(255,65,108,0.35);
+            transform: translateY(-2px);
+        }
+
+        /* Signup button */
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 30px;
+
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: 0.4s;
+            box-shadow: 0 8px 25px rgba(255,65,108,0.3);
+        }
+
+        button:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(255,65,108,0.5);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* Footer */
+
+        .footer-text {
+            text-align: center;
+            color: #c9c5df;
+            font-size: 12px;
+            margin-top: 23px;
+        }
+
+        .footer-text a {
+            color: #ff668a;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .footer-text a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        @media(max-width: 500px) {
+            .signup-container {
+                padding: 28px 22px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="circle circle-one"></div>
+    <div class="circle circle-two"></div>
+
+    <div class="signup-container">
+
+        <div class="logo">
+            <span>O</span>pen<span>C</span>art.
+        </div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Join OpenCart and discover a smarter way to shop!
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text"
+                       placeholder="Enter Username"
+                       required
+                       name="username">
+            </div>
+
+            <div class="input-group">
+                <label>First Name</label>
+                <input type="text"
+                       placeholder="Enter First Name"
+                       required
+                       name="firstname">
+            </div>
+
+            <div class="input-group">
+                <label>Last Name</label>
+                <input type="text"
+                       placeholder="Enter Last Name"
+                       required
+                       name="lastname">
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email"
+                       placeholder="Enter Email"
+                       required
+                       name="email">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password"
+                       placeholder="Enter Password"
+                       required
+                       name="password">
+            </div>
+
+            <button type="submit">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p class="footer-text">
+            Already have an account?
+            <a href="{% url 'login_link' %}">Login here</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

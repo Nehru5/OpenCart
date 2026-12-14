@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCart | Shop Smart</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+            background: linear-gradient(135deg, #090d25, #171b45, #321b55);
+            background-size: 300% 300%;
+            animation: gradientMove 12s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Background glow effects */
+
+        .glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.35;
+            z-index: -1;
+            animation: float 8s infinite alternate ease-in-out;
+        }
+
+        .glow-one {
+            background: #ff2768;
+            top: 5%;
+            left: -100px;
+        }
+
+        .glow-two {
+            background: #573cff;
+            bottom: 0;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(70px, -60px); }
+        }
+
+        /* Navbar */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            backdrop-filter: blur(15px);
+            background: rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ff416c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 30px;
+            transition: 0.4s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255,65,108,0.4);
+        }
+
+        /* Hero section */
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: slideLeft 1s ease forwards;
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(45deg, #ff416c, #ffb347);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-content p {
+            color: #d0cde5;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 35px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 40px;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            transition: 0.4s;
+            box-shadow: 0 8px 25px rgba(255,65,108,0.3);
+        }
+
+        .shop-btn:hover {
+            transform: scale(1.08) translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255,65,108,0.5);
+        }
+
+        /* Hero image */
+
+        .hero-image {
+            width: 48%;
+            animation: slideRight 1.2s ease forwards;
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.25);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+            transition: 0.5s;
+            animation: imageFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes imageFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.04);
+        }
+
+        /* Category cards */
+
+        .categories {
+            padding: 40px 8% 80px;
+            text-align: center;
+        }
+
+        .categories h2 {
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .category-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+            padding: 15px;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.09);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.17);
+            transition: 0.4s ease;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            background: rgba(255,255,255,0.16);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .category-card h3 {
+            margin: 18px 0 10px;
+        }
+
+        .category-card p {
+            color: #c9c5df;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: rgba(0,0,0,0.2);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa5c5;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 850px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 70px;
+            }
+
+            .hero-image {
+                width: 90%;
+            }
+
+            .category-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 8px;
+            }
+
+            .nav-links a {
+                padding: 9px 15px;
+                font-size: 13px;
+            }
+
+            .category-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <!-- Navbar -->
+
+    <nav>
+        <div class="logo">
+            <span>O</span>pen<span>C</span>art.
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'signup_link' %}">Signup</a>
+            <a href="{% url 'login_link' %}">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Discover Your
+                <span>Perfect Style.</span>
+            </h1>
+
+            <p>
+                Welcome to OpenCart – your ultimate online shopping
+                destination. Explore amazing products, discover
+                exciting collections and enjoy a smarter shopping
+                experience, all in one place.
+            </p>
+
+            <a href="{% url 'signup_link' %}" class="shop-btn">
+                Explore Now →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000"
+                alt="Modern fashion shopping store">
+        </div>
+
+    </section>
+
+    <!-- Categories -->
+
+    <section class="categories">
+
+        <h2>Explore Our Collections ✨</h2>
+
+        <div class="category-container">
+
+            <div class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
+                    alt="Stylish shoes">
+
+                <h3>Fashion & Shoes</h3>
+
+                <p>Step into style with amazing collections.</p>
+
+            </div>
+
+            <div class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700"
+                    alt="Premium headphones">
+
+                <h3>Electronics</h3>
+
+                <p>Discover technology that makes life better.</p>
+
+            </div>
+
+            <div class="category-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
+                    alt="Luxury wristwatch">
+
+                <h3>Accessories</h3>
+
+                <p>Complete your look with premium accessories.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        © 2026 OpenCart. All Rights Reserved. | Shop Smart. Live Better.
+    </footer>
+
+</body>
+</html>
