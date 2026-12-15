@@ -9,8 +9,53 @@ def homepage(request):
 
 
 def signup(request):
+  if request.method == "POST":
+    username = request.POST.get("username")
+    firstname = request.POST.get("firstname")
+    lastname = request.POST.get("lastname")
+    email = request.POST.get("email")
+    password = request.POST.get("password")
+    
+    masked_password = make_password(password)
+    User.objects.create(
+      username = username,
+      firstname=firstname,
+      lastname = lastname,
+      email = email,
+      password = masked_password
+    )
+    return redirect("login_link")
   return render(request,"Signup.html")
 
 
 def login(request):
+  if request.method=="POST":
+    username = request.POST.get("username")
+    password = request.POST.get("password")
+    
+    user = User.objects.filter(username = username).first()
+    if user.username == username and check_password(password,user.password):
+      request.session["USERID"] = user.id
+      request.session["USERNAME"] = user.username
+      request.session["EMAIL"] = user.email
+      return redirect("dashboard_link")
+    else:
+      return HttpResponse("Invalid credentials...")
   return render(request,"Login.html")
+
+
+
+def dashboard(request):
+  if "USERID" not in  request.session:
+    return redirect("login_link")
+  
+  userID = request.session.get("USERID")
+  user  = User.objects.get(id = userID) 
+  
+  return render(request,"Dashboard.html",{"user":user})
+
+
+
+def logout(request):
+  request.session.flush()
+  return redirect("login_link")

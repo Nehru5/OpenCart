@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{padding: 0;margin: 0;}
+    .nav{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 75px;
+      width: 100%;
+      background-color: yellow;
+
+    }
+    .right{
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      width: 30%;
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <h2>OpenCart</h2>
+    <div class="right">
+      <h2>Orders</h2>
+      <h2>Cart</h2>
+      <a href="{% url 'logout_link' %}">
+        <button>Logout</button>
+      </a>
+      
+    </div>
+  </div>
+
+  <center><h1>Welcome, {{user.firstname}}. {{user.lastname}}</h1></center>
+  <center><h1>Email: {{user.email}}</h1></center>
+</body>
+</html>
