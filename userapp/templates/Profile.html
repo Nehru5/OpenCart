@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{padding: 0;margin: 0;}
+    .navbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      height: 75px;
+      background-color: yellow;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <a href="{% url 'profileupdate_link' %}">
+      <h2>Update Profile</h2>
+      <a href="{% url 'dashboard_link' %}">
+        <h2>Back To Hompage</h2>
+      </a>
+    </a>
+  </div>
+  <img src="{{userprofile.profile_pic.url}}" height="200px" width="200px" alt="">
+  <h2>Username: {{userprofile.user.username}}</h2>
+  <h2>Name: {{userprofile.user.firstname}} {{userprofile.user.lastname}}</h2>
+  <h2>Email :{{userprofile.user.email}}</h2>
+  <h2>Phone Number: {{userprofile.phone}}</h2>
+  <h2>Bio: {{userprofile.bio}}</h2>
+  <h2>City: {{userprofile.city}}</h2>
+  <h2>Pincode: {{userprofile.pincode}}</h2>
+  <h2>State: {{userprofile.state}}</h2>
+  <h2>Country: {{userprofile.country}}</h2>
+  <h2>Address: {{userprofile.address}}</h2>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{padding: 0;margin: 0;}
+    .navbar{
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      height: 75px;
+      background-color: yellow;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <a href="{% url 'profile_link' %}">
+      <h2>Go back to Profile</h2>
+      <a href="{% url 'dashboard_link' %}">
+        <h2>Back To Hompage</h2>
+      </a>
+    </a>
+  </div>
+  <center><h1>Update Your Profile</h1></center>
+  <center>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <textarea name="bio" placeholder="Enter bio" required></textarea> <br>
+      <input type="text" placeholder="Enter phone number" required name="phone"> <br>
+      <input type="text" placeholder="Enter City" required name="city"> <br>
+
+      <input type="text" placeholder="Enter pincode" required name="pincode"> <br>
+
+      <input type="text" placeholder="Enter State" required name="state"> <br>
+
+      <input type="text" placeholder="Enter Country" required name="country"> <br>
+
+      <textarea name="address" placeholder="Enter Address" required></textarea> <br>
+
+      <input type="file" name="profile_pic"> <br>
+      <button>Update</button>
+    </form>
+  </center>
+</body>
+</html>
