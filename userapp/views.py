@@ -58,8 +58,14 @@ def dashboard(request):
 
 def profile(request):
   userID = request.session.get("USERID")
-  userprofile = UserProfile.objects.get(user_id = userID)
-  return render(request,"Profile.html",{"userprofile":userprofile})
+  # Checking user profile
+  userprofile = UserProfile.objects.filter(user_id = userID).first()
+  if(userprofile):
+    return render(request,"Profile.html",{"userprofile":userprofile})
+  else:
+    return render(request,"Profile.html",{"message":"Profile not created..."})
+    
+  
 
 def profileUpdate(request):
   if request.method == "POST":
@@ -72,21 +78,38 @@ def profileUpdate(request):
     address = request.POST.get("address")
     profile_pic = request.FILES.get("profile_pic")
     
+    # get ID from the session
     userID = request.session.get("USERID")
-    
+    # get current user object using ID from the session
     user = User.objects.get(id = userID)
+    # check whether profile is created or not
+    userprofile = UserProfile.objects.filter(user = user).first()
     
-    UserProfile.objects.create(
-      user = user,
-      bio = bio,
-      phone=phone,
-      city = city,
-      pincode = pincode,
-      state=state,
-      country = country,
-      address = address,
-      profile_pic = profile_pic
-    )
+    if(userprofile):
+      # get current user profile data for updating
+      new_profile = UserProfile.objects.get(user_id = userID)
+      new_profile.bio = bio,
+      new_profile.phone=phone,
+      new_profile.city = city,
+      new_profile.pincode = pincode,
+      new_profile.state=state,
+      new_profile.country = country,
+      new_profile.address = address,
+      new_profile.profile_pic = profile_pic
+      new_profile.save()
+    else:
+      # Creating new Profile
+        UserProfile.objects.create(
+          user = user,
+          bio = bio,
+          phone=phone,
+          city = city,
+          pincode = pincode,
+          state=state,
+          country = country,
+          address = address,
+          profile_pic = profile_pic
+          )
     return redirect("profile_link")
   return render(request,"ProfileUpdate.html")
 

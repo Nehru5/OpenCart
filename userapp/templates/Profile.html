@@ -24,6 +24,9 @@
       </a>
     </a>
   </div>
+
+  {% if userprofile %}
+
   <img src="{{userprofile.profile_pic.url}}" height="200px" width="200px" alt="">
   <h2>Username: {{userprofile.user.username}}</h2>
   <h2>Name: {{userprofile.user.firstname}} {{userprofile.user.lastname}}</h2>
@@ -35,5 +38,11 @@
   <h2>State: {{userprofile.state}}</h2>
   <h2>Country: {{userprofile.country}}</h2>
   <h2>Address: {{userprofile.address}}</h2>
+  
+  {% else %}
+
+  <h2>{{message}}</h2>
+
+  {% endif %}
 </body>
 </html>

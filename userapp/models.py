@@ -21,3 +21,7 @@ class UserProfile(models.Model):
   country = models.CharField(max_length=100)
   address = models.TextField()
   profile_pic = models.ImageField(upload_to="users/" ,null=True)
+  
+  
+  def __str__(self):
+    return self.user.username
