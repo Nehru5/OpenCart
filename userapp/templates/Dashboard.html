@@ -1,45 +1,506 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>OpenCart | Dashboard</title>
+
   <style>
-    *{padding: 0;margin: 0;}
-    .nav{
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #080817;
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.35;
+      animation: float 8s infinite alternate ease-in-out;
+    }
+
+    .orb1 {
+      background: #7928ca;
+      top: -150px;
+      left: -100px;
+    }
+
+    .orb2 {
+      background: #007cf0;
+      bottom: -150px;
+      right: -100px;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      from { transform: translate(0, 0); }
+      to { transform: translate(100px, 80px); }
+    }
+
+    /* Navbar */
+
+    .nav {
+      width: 94%;
+      height: 75px;
+      margin: 20px auto;
+
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 75px;
-      width: 100%;
-      background-color: yellow;
+      padding: 0 30px;
 
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+
+      animation: slideDown 0.8s ease;
     }
-    .right{
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #a78bfa;
+    }
+
+    .right {
       display: flex;
       align-items: center;
-      justify-content: space-evenly;
-      width: 30%;
+      gap: 15px;
     }
+
+    .right a {
+      text-decoration: none;
+      color: #ddd;
+      font-size: 14px;
+      padding: 11px 16px;
+      border-radius: 9px;
+      transition: 0.3s;
+    }
+
+    .right a:hover {
+      color: white;
+      background: rgba(139,92,246,0.2);
+      transform: translateY(-3px);
+    }
+
+    .logout-btn {
+      padding: 11px 20px;
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      border: none;
+      border-radius: 9px;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(139,92,246,0.4);
+    }
+
+    /* Welcome Section */
+
+    .welcome {
+      width: 94%;
+      margin: 40px auto;
+
+      padding: 40px;
+
+      background: linear-gradient(
+        120deg,
+        rgba(139,92,246,0.2),
+        rgba(59,130,246,0.12)
+      );
+
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      backdrop-filter: blur(20px);
+
+      animation: fadeUp 1s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome h1 {
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .welcome h1 span {
+      color: #a78bfa;
+    }
+
+    .welcome p {
+      color: #bbb;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    /* Products Section */
+
+    .products-section {
+      width: 94%;
+      margin: 50px auto;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: 28px;
+    }
+
+    .section-heading p {
+      color: #999;
+      font-size: 14px;
+    }
+
+    /* Product Grid */
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+    }
+
+    /* Product Card */
+
+    .product-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      overflow: hidden;
+
+      transition: 0.4s;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      border-color: #8b5cf6;
+      box-shadow: 0 15px 40px rgba(139,92,246,0.2);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.1);
+    }
+
+    .product-info {
+      padding: 22px;
+    }
+
+    .product-info h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .product-price {
+      font-size: 20px;
+      color: #a78bfa;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .view-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      text-align: center;
+
+      text-decoration: none;
+      color: white;
+
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      border-radius: 9px;
+
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .view-btn:hover {
+      box-shadow: 0 8px 25px rgba(139,92,246,0.4);
+      transform: translateY(-3px);
+    }
+
+    /* Empty Products */
+
+    .empty {
+      text-align: center;
+      padding: 70px 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      color: #aaa;
+    }
+
+    /* Footer */
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 70px;
+    }
+
+    /* Responsive */
+
+    @media(max-width: 1000px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media(max-width: 750px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav {
+        padding: 0 15px;
+      }
+
+      .right {
+        gap: 5px;
+      }
+
+      .right a {
+        padding: 9px;
+        font-size: 12px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .welcome {
+        padding: 30px 20px;
+      }
+
+      .welcome h1 {
+        font-size: 27px;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .nav {
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px;
+      }
+
+      .right {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image {
+        height: 250px;
+      }
+
+      .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+
   </style>
 </head>
+
 <body>
-  <div class="nav">
-    <h2>OpenCart</h2>
-    <div class="right">
-      <h2>Orders</h2>
-      <h2>Cart</h2>
-      <a href="{% url 'profile_link' %}">
-        <h2>Profile</h2>
-      </a>
-      <a href="{% url 'logout_link' %}">
-        <button>Logout</button>
-      </a>
-      
-    </div>
+
+  <!-- Background -->
+
+  <div class="background">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
   </div>
 
-  <center><h1>Welcome, {{user.firstname}}. {{user.lastname}}</h1></center>
-  <center><h1>Email: {{user.email}}</h1></center>
+  <!-- Navbar -->
+
+  <div class="nav">
+
+    <div class="logo">
+      Open<span>Cart.</span>
+    </div>
+
+    <div class="right">
+
+      <a href="#">
+        📦 Orders
+      </a>
+
+      <a href="#">
+        🛒 Cart
+      </a>
+
+      <a href="{% url 'profile_link' %}">
+        👤 Profile
+      </a>
+
+      <a href="{% url 'logout_link' %}">
+        <button class="logout-btn">
+          Logout
+        </button>
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- Welcome Section -->
+
+  <div class="welcome">
+
+    <h1>
+      Welcome, <span>{{ user.firstname }} {{ user.lastname }}</span> 👋
+    </h1>
+
+    <p>
+      Email: {{ user.email }}
+    </p>
+
+    <p>
+      Discover amazing products and enjoy your shopping experience.
+    </p>
+
+  </div>
+
+  <!-- Products Section -->
+
+  <div class="products-section">
+
+    <div class="section-heading">
+
+      <h2>Explore Products 🛍️</h2>
+
+      <p>Discover something you love.</p>
+
+    </div>
+
+    <div class="product-grid">
+
+      {% for i in products %}
+
+      <div class="product-card">
+
+        <div class="product-image">
+
+          <img src="{{ i.product_image.url }}" alt="{{ i.name }}">
+
+        </div>
+
+        <div class="product-info">
+
+          <h3>{{ i.name }}</h3>
+
+          <div class="product-price">
+            ₹{{ i.price }}
+          </div>
+
+          <a href="#" class="view-btn">
+            View Product →
+          </a>
+
+        </div>
+
+      </div>
+
+      {% empty %}
+
+      <div class="empty">
+        <h2>No Products Available!</h2>
+        <p>Please check back later for new products.</p>
+      </div>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+
+  <footer>
+    © 2026 OpenCart. All Rights Reserved.
+  </footer>
+
 </body>
 </html>

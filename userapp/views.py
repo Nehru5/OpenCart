@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from django.http import HttpResponse
-from userapp.models import User,UserProfile
+from userapp.models import User,UserProfile,Product,Category
 from django.contrib.auth.hashers import make_password,check_password
 import smtplib
 
@@ -52,7 +52,9 @@ def dashboard(request):
   userID = request.session.get("USERID")
   user  = User.objects.get(id = userID) 
   
-  return render(request,"Dashboard.html",{"user":user})
+  products = Product.objects.all()
+  
+  return render(request,"Dashboard.html",{"user":user,"products":products})
 
 
 
@@ -83,7 +85,7 @@ def profileUpdate(request):
     # get current user object using ID from the session
     user = User.objects.get(id = userID)
     # check whether profile is created or not
-    userprofile = UserProfile.objects.filter(user = user).first()
+    userprofile = UserProfile.objects.filter(user_id = userID).first()
     
     if(userprofile):
       # get current user profile data for updating

@@ -1,3 +1,7 @@
 from django.contrib import admin
+from userapp.models import User,UserProfile,Category,Product
 
-# Register your models here.
+admin.site.register(User)
+admin.site.register(UserProfile)
+admin.site.register(Category)
+admin.site.register(Product)
