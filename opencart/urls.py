@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path
 from django.conf.urls.static import static
 from django.conf import settings
-from userapp.views import homepage,signup,login,dashboard,logout,profile,profileUpdate
+from userapp.views import homepage,signup,login,dashboard,logout,profile,profileUpdate,productDetails,quantity
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -28,7 +28,9 @@ urlpatterns = [
     path("dashboard/",dashboard,name="dashboard_link"),
     path("logout/",logout,name="logout_link"),
     path("profile/",profile,name="profile_link"),
-    path("profileupdate/",profileUpdate,name="profileupdate_link")
+    path("profileupdate/",profileUpdate,name="profileupdate_link"),
+    path("productDetails/<int:id>/",productDetails,name="productDetails_link"),
+    path("quantity/<int:id>/",quantity,name="quantity_link")
 ]
 
 

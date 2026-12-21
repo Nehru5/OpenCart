@@ -119,3 +119,13 @@ def profileUpdate(request):
 def logout(request):
   request.session.flush()
   return redirect("login_link")
+
+
+def productDetails(request,id):
+  product = Product.objects.get(id = id)
+  return render(request,"ProductDetails.html",{"product":product})
+
+
+def quantity(request,id):
+  product = Product.objects.get(id = id)
+  return render(request,"Quantitypage.html",{"product":product})

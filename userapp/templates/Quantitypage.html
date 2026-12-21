@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+    <style>
+    *{padding: 0;margin: 0;}
+    .navbar{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 75px;
+      background-color: yellow;
+    }
+  </style>
+</head>
+<body>
+    <div class="navbar">
+    <a href="{% url 'dashboard_link' %}">
+      <h1>Back to Dashboard</h1>
+    </a>
+  </div>
+  <img src="{{product.product_image.url}}" height="200px" width="200px" alt="">
+  <h2>{{product.price}}</h2>
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="quantity" placeholder="Enter Quantity" required> <br>
+    <button>Add Quantity</button>
+  </form>
+</body>
+</html>
