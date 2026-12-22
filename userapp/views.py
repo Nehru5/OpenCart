@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from django.http import HttpResponse
-from userapp.models import User,UserProfile,Product,Category
+from userapp.models import User,UserProfile,Product,Category,Cart
 from django.contrib.auth.hashers import make_password,check_password
 import smtplib
 
@@ -128,4 +128,22 @@ def productDetails(request,id):
 
 def quantity(request,id):
   product = Product.objects.get(id = id)
+  userID = request.session.get("USERID")
+  user = User.objects.get(id = userID)
+  if request.method=="POST":
+    cart_quantity = request.POST.get("quantity")
+    Cart.objects.create(
+      user=user,
+      product=product,
+      quantity = cart_quantity
+    )
+    return redirect("cart_link")
   return render(request,"Quantitypage.html",{"product":product})
+
+def cart(request):
+  userID = request.session.get("USERID")
+  cart = Cart.objects.filter(user_id = userID)
+  return render(request,"Cartpage.html",{"cart":cart})
+
+def confirm(request):
+  return render(request,"Confirmpage.html")
