@@ -55,3 +55,14 @@ class Cart(models.Model):
   
   def __str__(self):
     return f"{self.user.firstname} Ordered {self.product.name}"
+  
+  
+class Order(models.Model):
+  cart = models.ForeignKey(Cart,on_delete=models.CASCADE)
+  grandTotal = models.DecimalField(max_digits=10,decimal_places=2,default=0)
+  orderDate = models.DateTimeField(auto_now_add=True)
+  status = models.BooleanField(default=False)
+  
+  def __str__(self):
+    return f"{self.cart.user.username} Order"
+  

@@ -21,5 +21,22 @@
       <h1>Back to Dashboard</h1>
     </a>
   </div>
+
+  <h1>Grand Total: {{grand}}</h1>
+  <form method="post">
+    {% csrf_token %}
+      <button>Place order</button>
+    </form>
+  <hr>
+  {% for i in cart %}
+    <img src="{{i.product.product_image.url}}" height="200px" alt="">
+    <h2>Price: {{i.product.price}}</h2>
+    <h2>No of Quantity: {{i.quantity}}</h2>
+    <h3>Total:</h3>
+  {% endfor %}
+
+
+    
+  
 </body>
 </html>

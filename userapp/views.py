@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from django.http import HttpResponse
-from userapp.models import User,UserProfile,Product,Category,Cart
+from userapp.models import User,UserProfile,Product,Category,Cart,Order
 from django.contrib.auth.hashers import make_password,check_password
 import smtplib
 
@@ -143,7 +143,15 @@ def quantity(request,id):
 def cart(request):
   userID = request.session.get("USERID")
   cart = Cart.objects.filter(user_id = userID)
-  return render(request,"Cartpage.html",{"cart":cart})
+  a = 0
+  for i in cart:
+    a = i.user.id
+  return render(request,"Cartpage.html",{"cart":cart,"a":a})
 
-def confirm(request):
-  return render(request,"Confirmpage.html")
+def confirm(request,id):
+  cart = Cart.objects.filter(user_id = id)
+  grand_total = 0
+  for i in cart:
+    grand_total = grand_total+(i.quantity*i.product.price)
+  
+  return render(request,"Confirmpage.html",{"cart":cart,"grand":grand_total})

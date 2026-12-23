@@ -26,11 +26,12 @@
       <h2>{{i.product.price}}</h2>
       <h2>Qauntity: {{i.quantity}}</h2>
       <h2>Added by: {{i.dateOfAdding}}</h2>
+       
   {% endfor %}
-
-  <a href="{% url 'confirm_link' %}">
+<a href="{% url 'confirm_link' a  %}">
     <button>Checkout</button>
   </a>
+ 
   
 </body>
 </html>

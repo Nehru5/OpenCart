@@ -32,7 +32,7 @@ urlpatterns = [
     path("productDetails/<int:id>/",productDetails,name="productDetails_link"),
     path("quantity/<int:id>/",quantity,name="quantity_link"),
     path("cart/",cart,name="cart_link"),
-    path("confirm/",confirm,name="confirm_link")
+    path("confirm/<int:id>/",confirm,name="confirm_link")
 ]
 
 
